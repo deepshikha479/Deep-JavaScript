@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Calculator</title>
+  <style>
+    .calculator {
+      width: 220px;
+      margin: 20px auto;
+      padding: 10px;
+      background: #f0f0f0;
+      border-radius: 8px;
+      text-align: center;
+    }
+    #display {
+      width: 200px;
+      height: 40px;
+      margin-bottom: 10px;
+      font-size: 18px;
+      text-align: right;
+      padding: 5px;
+      border: 1px solid #ccc;
+      background: white; /* input rectangle white */
+    }
+    .btn {
+      width: 45px;
+      height: 40px;
+      margin: 5px;
+      font-size: 18px;
+      background: green;   /* button color green */
+      color: white;        /* font color white */
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .btn:active {
+      background: darkgreen;
+    }
+  </style>
+</head>
+<body>
+
+<div class="calculator">
+  <input type="text" id="display" readonly>
+  <br>
+  <button class="btn" onclick="clearDisplay()">C</button>
+  <button class="btn" onclick="append('+')">+</button>
+  <button class="btn" onclick="append('-')">-</button>
+  <button class="btn" onclick="append('*')">*</button>
+  <button class="btn" onclick="append('/')">/</button>
+  <br>
+  <button class="btn" onclick="append('1')">1</button>
+  <button class="btn" onclick="append('2')">2</button>
+  <button class="btn" onclick="append('3')">3</button>
+  <br>
+  <button class="btn" onclick="append('4')">4</button>
+  <button class="btn" onclick="append('5')">5</button>
+  <button class="btn" onclick="append('6')">6</button>
+  <br>
+  <button class="btn" onclick="append('7')">7</button>
+  <button class="btn" onclick="append('8')">8</button>
+  <button class="btn" onclick="append('9')">9</button>
+  <br>
+  <button class="btn" onclick="append('0')">0</button>
+  <button class="btn" onclick="calculate()">=</button>
+</div>
+
+<script>
+  function append(val) {
+    document.getElementById('display').value += val;
+  }
+  function clearDisplay() {
+    document.getElementById('display').value = '';
+  }
+  function calculate() {
+    try {
+      document.getElementById('display').value = 
+        eval(document.getElementById('display').value);
+    } catch {
+      document.getElementById('display').value = 'Error';
+    }
+  }
+</script>
+
+</body>
+</html>
+</body>
+</html>

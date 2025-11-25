@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cookie Demo</title>
+  <style>
+    table { border-collapse: collapse; margin-top: 10px; }
+    td, th { border: 1px solid black; padding: 5px; }
+  </style>
+</head>
+<body>
+  <h2>Cookie Manager</h2>
+  <input id="key" placeholder="Key">
+  <input id="val" placeholder="Value">
+  <button onclick="setCookie()">Set</button>
+  <button onclick="readCookie()">Read</button>
+  <button onclick="showCookies()">Show All</button>
+  <button onclick="deleteCookie()">Delete One</button>
+  <button onclick="deleteAllCookies()">Delete All</button>
+
+  <div id="output"></div>
+
+<script>
+  function setCookie() {
+    let k = document.getElementById("key").value;
+    let v = document.getElementById("val").value;
+    document.cookie = k + "=" + v + ";path=/";
+    document.getElementById("output").innerText = "Cookie set!";
+  }
+
+  function readCookie() {
+    let k = document.getElementById("key").value;
+    let cookies = document.cookie.split("; ");
+    let found = cookies.find(c => c.startsWith(k + "="));
+    document.getElementById("output").innerText = found ? found : "Not found";
+  }
+
+  function showCookies() {
+    let cookies = document.cookie.split("; ").map(c => c.split("="));
+    let html = "<table><tr><th>Key</th><th>Value</th></tr>";
+    cookies.forEach(([k,v]) => { html += `<tr><td>${k}</td><td>${v}</td></tr>`; });
+    html += "</table>";
+    document.getElementById("output").innerHTML = html;
+  }
+
+  function deleteCookie() {
+    let k = document.getElementById("key").value;
+    document.cookie = k + "=;expires=Thu, 01 Jan 1970 00:00:00 UTC;path=/";
+    document.getElementById("output").innerText = "Cookie deleted!";
+  }
+
+  function deleteAllCookies() {
+    document.cookie.split("; ").forEach(c => {
+      let k = c.split("=")[0];
+      document.cookie = k + "=;expires=Thu, 01 Jan 1970 00:00:00 UTC;path=/";
+    });
+    document.getElementById("output").innerText = "All cookies deleted!";
+  }
+</script>
+</body>
+</html>

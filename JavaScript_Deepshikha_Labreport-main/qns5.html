@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function getalldates(){
+            const d = new Date();
+            const day = d.getDate();
+            const month = d.getMonth();
+            const year = d.getFullYear();
+
+            return {
+                "mm-dd-yyy": `${month}-${day}-${year}`,
+                "mm-dd-yyy": `${month}/${day}/${year}`,
+                "dd-mm-yyy": `${day}-${month}-${year}`,
+                "dd-mm-yyy": `${day}/${month}/${year}`,
+                "yyyy month date day": `${year} ${d.toLocaleString('default',{month: 'long'})} ${day} ${d.toLocaleString('default', {weekday: 'long'})}`
+                
+            };
+        }
+    </script>
+</body>
+</html>

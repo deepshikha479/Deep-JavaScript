@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div style="width:220px; padding:10px; background:skyblue; border-radius:10px;">
+  <canvas id="clock" width="200" height="200"></canvas>
+</div>
+
+<script>
+  const ctx = document.getElementById('clock').getContext('2d');
+
+  function drawClock() {
+    ctx.clearRect(0, 0, 200, 200);
+
+    // Draw white clock face with thick border
+    ctx.beginPath();
+    ctx.arc(100, 100, 90, 0, 2 * Math.PI);
+    ctx.fillStyle = "white";
+    ctx.fill();
+    ctx.lineWidth = 6;   // thick border
+    ctx.strokeStyle = "black";
+    ctx.stroke();
+
+    // Draw hour numbers
+    ctx.font = "14px sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    for (let i = 1; i <= 12; i++) {
+      let angle = (Math.PI / 6) * i;
+      let x = 100 + Math.sin(angle) * 75;
+      let y = 100 - Math.cos(angle) * 75;
+      ctx.fillStyle = "black";
+      ctx.fillText(i, x, y);
+    }
+
+    // Get current time
+    let now = new Date();
+    let sec = now.getSeconds() * 6;
+    let min = now.getMinutes() * 6;
+    let hr = (now.getHours() % 12) * 30 + min / 12;
+
+    // Draw hands
+    drawHand(hr, 50, 6, "black");
+    drawHand(min, 70, 4, "black");
+    drawHand(sec, 80, 2, "red");  // second hand in red
+  }
+
+  function drawHand(angle, length, width, color) {
+    let rad = (Math.PI / 180) * angle;
+    ctx.beginPath();
+    ctx.moveTo(100, 100);
+    ctx.lineTo(100 + length * Math.sin(rad), 100 - length * Math.cos(rad));
+    ctx.lineWidth = width;
+    ctx.strokeStyle = color;
+    ctx.stroke();
+  }
+
+  setInterval(drawClock, 1000);
+</script>
+</body>
+</html>

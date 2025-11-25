@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Button Events</title>
+    <style>
+        #para {
+            padding: 10px;
+            background: lightyellow;
+            font-size: 16px;
+        }
+        button {
+            padding: 8px;
+            margin: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Button and Paragraph Event Program</h2>
+
+<p id="para">This is a sample paragraph for applying different events.</p>
+
+<button onclick="document.body.style.background='lightblue'">Change Background</button>
+<button onclick="document.getElementById('para').style.background='orange'">Change Paragraph Background</button>
+<button onclick="document.getElementById('para').style.display='none'">Hide Paragraph</button>
+<button onclick="document.getElementById('para').style.display='block'">Show Paragraph</button>
+<button onclick="changeFont(2)">Increase font Size by 2pt.</button>
+<button onclick="changeFont(-2)">Decrease font Size by 2pt.</button>
+<button onclick="resetFont()">Reset font into 12pt</button>
+<button onclick="document.getElementById('para').style.color='blue'">Change Text Color</button>
+
+<script>
+let currentSize = 16;
+
+function changeFont(amount) {
+    currentSize += amount;
+    document.getElementById("para").style.fontSize = currentSize + "pt";
+}
+
+function resetFont() {
+    currentSize = 12;
+    document.getElementById("para").style.fontSize = "12pt";
+}
+</script>
+
+</body>
+</html>
